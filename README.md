@@ -49,3 +49,5 @@ I enjoy building responsive, user-friendly websites and continuously improving m
 --> 3rd Year CSE Student | Annamacharya University  
 --> Aspiring Java Full Stack Developer  
 --> Passionate about Web Development and Continuous Learning
+
+ Thank you for visiting my project! Feedback and suggestions are always welcome.
