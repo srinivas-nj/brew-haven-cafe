@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base-url" content="http://localhost:8080">
+    <meta name="theme-color" content="#3e2723">
+    <title>SIP | Brew Haven Coffee Shop Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sip.css">
+</head>
+<body class="sip-page">
+    <header class="sip-site-header">
+        <a class="sip-home-brand" href="index.html" aria-label="Brew Haven home">
+            <span>Brew Haven</span>
+        </a>
+        <a class="sip-back-link" href="index.html">
+            <span aria-hidden="true">←</span> Back to Brew Haven
+        </a>
+    </header>
+
+    <main class="sip-main">
+        <section class="sip-card" aria-labelledby="sip-title">
+            <div class="sip-card-top">
+                <div class="sip-profile">
+                    <div class="sip-avatar" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></div>
+                    <div>
+                        <p class="sip-overline">Your Brew Haven companion</p>
+                        <h1 id="sip-title">Meet SIP</h1>
+                    </div>
+                </div>
+                <button class="sip-clear" type="button" id="sip-clear">
+                    <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                    <span>Clear chat</span>
+                </button>
+            </div>
+
+            <div class="sip-status">Ask about the menu, get a recommendation, or manage your cart</div>
+
+            <div class="sip-messages" id="sip-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+            <div class="sip-suggestions" aria-label="Try asking SIP">
+                <button class="sip-suggestion" type="button" data-prompt="Show me the menu">Explore the menu</button>
+                <button class="sip-suggestion" type="button" data-prompt="Recommend a drink">Recommend a drink</button>
+                <button class="sip-suggestion" type="button" data-prompt="Add a cappuccino to my cart">Add a cappuccino</button>
+                <button class="sip-suggestion" type="button" data-prompt="Show my cart">View my cart</button>
+            </div>
+
+            <form class="sip-form" id="sip-form">
+                <label class="visually-hidden" for="sip-input">Message SIP</label>
+                <textarea id="sip-input" name="message" rows="1" maxlength="1000"
+                    placeholder="Ask SIP anything about Brew Haven..." autocomplete="off" required></textarea>
+                <button id="sip-send" type="submit" aria-label="Send message">
+                    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                </button>
+            </form>
+            <p class="sip-footnote">SIP uses Brew Haven information to help you. Orders are confirmed only at checkout.</p>
+        </section>
+        <p class="sip-page-footer">A little coffee knowledge, served with care. <span aria-hidden="true">☕</span></p>
+    </main>
+
+    <script type="module" src="js/sip.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base-url" content="http://localhost:8080">
+    <title>Brew Haven | Modern Coffee Shop</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img src="images/logo.png" alt="Coffee Logo">
+
+            <h2>Brew Haven</h2>
+
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#features">Features</a></li>
+
+            <li><a href="#menu">Menu</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#team">Baristas</a></li>
+
+            <li><a href="#gallery">Gallery</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <button type="button" class="nav-btn cart-open" data-open-cart>
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+            Cart <span class="cart-count" data-cart-count>0</span>
+        </button>
+
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h3>Welcome To</h3>
+
+        <h1>Brew Haven Coffee</h1>
+
+        <h2>Freshly Brewed Happiness In Every Cup</h2>
+
+        <p>
+            Experience the rich aroma and authentic taste of handcrafted coffee
+            prepared by expert baristas using premium coffee beans sourced from
+            around the world.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#menu" class="btn-primary">
+                Explore Menu
+            </a>
+
+            <a href="#contact" class="btn-secondary">
+                Book a Table
+            </a>
+
+            <a href="sip.html" class="btn-secondary">
+                <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+                Chat with SIP
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div class="stat">
+
+                <h2>25+</h2>
+
+                <p>Coffee Types</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>10K+</h2>
+
+                <p>Happy Customers</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>15+</h2>
+
+                <p>Expert Baristas</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="images/hero.jpg" alt="Coffee Shop">
+
+    </div>
+
+</section>
+<!-- FEATURES SECTION -->
+
+<section class="features" id="features">
+
+    <div class="section-title">
+        <h4>Why Choose Us</h4>
+        <h2>Experience the Brew Haven Difference</h2>
+        <p>
+            We serve more than just coffee. We create memorable moments with
+            premium ingredients, skilled baristas, and a cozy atmosphere.
+        </p>
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-mug-hot"></i>
+            <h3>Premium Coffee</h3>
+            <p>
+                Crafted from carefully selected beans sourced from the world's
+                finest coffee farms.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-seedling"></i>
+            <h3>Organic Ingredients</h3>
+            <p>
+                We use fresh milk, organic flavors, and high-quality ingredients
+                in every drink.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-user-tie"></i>
+            <h3>Expert Baristas</h3>
+            <p>
+                Our experienced team prepares every cup with precision and passion.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Fast Delivery</h3>
+            <p>
+                Enjoy your favorite coffee delivered fresh and hot to your
+                doorstep.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MENU SECTION  -->
+
+<section class="menu" id="menu">
+
+    <div class="section-title">
+        <h4>Our Menu</h4>
+        <h2>Popular Coffee Selection</h2>
+        <p>
+            Discover our handcrafted beverages made with premium coffee beans,
+            rich flavors, and fresh ingredients.
+        </p>
+    </div>
+
+    <div class="menu-tools">
+        <label class="visually-hidden" for="menu-search">Search the menu</label>
+        <input id="menu-search" type="search" placeholder="Search coffee..." autocomplete="off">
+        <label class="visually-hidden" for="menu-category">Filter by category</label>
+        <select id="menu-category">
+            <option value="all">All drinks</option>
+        </select>
+    </div>
+    <div class="menu-container" id="menu-items" aria-live="polite"></div>
+
+</section>
+
+<section class="cart-panel" id="cart-panel" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-panel-header">
+        <div>
+            <p class="eyebrow">Your selection</p>
+            <h2 id="cart-title">Your Cart</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-cart aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items" aria-live="polite"></div>
+    <div class="cart-empty" id="cart-empty">Your cart is waiting for something delicious.</div>
+    <div class="cart-summary">
+        <p><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+        <p class="cart-note">Taxes and any applicable charges are confirmed by the shop during checkout.</p>
+        <button type="button" class="btn-primary checkout-start" data-start-checkout disabled>Continue to checkout</button>
+    </div>
+</section>
+<button class="cart-backdrop" type="button" data-close-cart aria-label="Close cart" tabindex="-1"></button>
+
+<dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <form id="checkout-form" novalidate>
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">Almost yours</p>
+                <h2 id="checkout-title">Review &amp; Checkout</h2>
+            </div>
+            <button class="icon-button" type="button" data-close-checkout aria-label="Close checkout">&times;</button>
+        </div>
+        <div id="checkout-review" class="checkout-review"></div>
+        <p class="checkout-total">Subtotal <strong id="checkout-total">$0.00</strong></p>
+        <label for="customer-name">Name</label>
+        <input id="customer-name" name="name" autocomplete="name" required minlength="2">
+        <label for="customer-email">Email</label>
+        <input id="customer-email" name="email" type="email" autocomplete="email" required>
+        <label for="order-notes">Order notes <span>(optional)</span></label>
+        <textarea id="order-notes" name="notes" rows="3" maxlength="500"></textarea>
+        <p class="form-message" id="checkout-message" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary checkout-submit">Place order</button>
+    </form>
+    <div class="order-success" id="order-success" hidden role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <h2>Order placed successfully.</h2>
+        <p>Your order number is <strong id="order-number"></strong>.</p>
+        <button type="button" class="btn-primary" data-close-checkout>Continue browsing</button>
+    </div>
+</dialog>
+
+<!--  ABOUT SECTION  -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img src="images/about.jpg" alt="Coffee Shop Interior">
+    </div>
+
+    <div class="about-content">
+
+        <h4>About Brew Haven</h4>
+
+        <h2>Where Every Cup Tells A Story</h2>
+
+        <p>
+            Brew Haven is more than just a coffee shop. We believe every cup
+            should create unforgettable memories. Our expert baristas prepare
+            handcrafted coffee using premium beans sourced from around the world.
+        </p>
+
+        <p>
+            Whether you're meeting friends, working remotely, or simply relaxing,
+            our warm atmosphere makes every visit special.
+        </p>
+
+        <a href="#" class="btn-primary">Learn More</a>
+
+    </div>
+
+</section>
+<!-- BARISTAS -->
+<section class="team" id="team">
+
+    <div class="section-title">
+
+        <h4>Our Experts</h4>
+
+        <h2>Meet Our Professional Baristas</h2>
+
+    </div>
+
+    <div class="team-container">
+
+        <div class="team-card">
+
+            <img src="images/barista1.jpg" alt="Barista">
+
+            <h3>James Carter</h3>
+
+            <p>Head Barista</p>
+
+        </div>
+
+        <div class="team-card">
+
+            <img src="images/barista2.jpg" alt="Barista">
+
+            <h3>Emma Wilson</h3>
+
+            <p>Latte Artist</p>
+
+        </div>
+
+        <div class="team-card">
+
+            <img src="images/barista3.jpg" alt="Barista">
+
+            <h3>Michael Brown</h3>
+
+            <p>Coffee Specialist</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+    <div class="section-title">
+
+        <h4>Testimonials</h4>
+
+        <h2>What Our Customers Say</h2>
+
+    </div>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <p>
+                The best coffee I've ever tasted! Amazing atmosphere and
+                friendly staff.
+            </p>
+
+            <h3>Sarah Johnson</h3>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <p>
+                Every visit feels special. Highly recommended for coffee lovers.
+            </p>
+
+            <h3>David Miller</h3>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <p>
+                Beautiful interiors, delicious coffee, and excellent service.
+            </p>
+
+            <h3>Emily Davis</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+
+        <h4>Gallery</h4>
+
+        <h2>Inside Brew Haven</h2>
+
+    </div>
+
+    <div class="gallery-container">
+
+        <img src="images/gallery1.jpg" alt="">
+        <img src="images/gallery2.jpg" alt="">
+        <img src="images/gallery3.jpg" alt="">
+        <img src="images/gallery4.jpg" alt="">
+        <img src="images/gallery5.jpg" alt="">
+        <img src="images/gallery6.jpg" alt="">
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+
+        <h4>Contact Us</h4>
+
+        <h2>Let's Have A Coffee Together</h2>
+
+    </div>
+
+    <form id="contact-form" novalidate>
+
+        <label class="visually-hidden" for="contact-name">Your name</label>
+        <input id="contact-name" name="name" type="text" placeholder="Your Name" required minlength="2">
+
+        <label class="visually-hidden" for="contact-email">Your email</label>
+        <input id="contact-email" name="email" type="email" placeholder="Your Email" required>
+
+        <label class="visually-hidden" for="contact-subject">Subject</label>
+        <input id="contact-subject" name="subject" type="text" placeholder="Subject" required>
+
+        <label class="visually-hidden" for="contact-message">Your message</label>
+        <textarea id="contact-message" name="message" rows="6" placeholder="Your Message" required minlength="10"></textarea>
+        <p class="form-message" id="contact-feedback" role="status" aria-live="polite"></p>
+
+        <button class="btn-primary">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Brew Haven</h2>
+
+    <p>
+        Crafted with ❤️ for coffee lovers.
+    </p>
+
+    <div class="social-icons">
+
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+
+        <a href="#"><i class="fab fa-twitter"></i></a>
+
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+    </div>
+
+    <p class="copyright">
+
+        © 2026 JustTravel. Crafted with ❤️ by Srinivasarao. All Rights Reserved.
+        
+   </p>
+
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
